@@ -18,14 +18,14 @@
   I'm a 3rd year student pursuing Master's in Computer Applications 🎓 from Guru Gobind Singh Indraprastha University 🏛. I'm a passionate learner who's always willing to learn and work across technologies and domains 💡. I love to explore new technologies and leverage them to solve real-life problems ✨. Apart from that I also love to guide and mentor newbies👨🏻‍💻. I'm deep into Web 🕸️ Development.
 </p>   -->
 
-<h2 align="center">Technology Stack <img src="" width="50"></h2>
+<h2 align="center">Technology Stack</h2>
 
 <p align="center">
 <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54"/>
 
 </p>
 
-<h2 align="center">Reach me out on <img src="" width="50"></h2>
+<h2 align="center">Reach me out on </h2>
 
 <p align="center">
 <!-- <img src="https://img.shields.io/badge/-ritik-purple?style=flat-square&logo=instagram&logoColor=white&link=https://www.instagram.com/pinkdogg307/"/> -->
@@ -41,15 +41,10 @@
 </p>
 
 <h2 align="center">
-  My Github Stats<img src="" width="50">
+  My Github Stats
 </h2>
  
 <br>
-
-<p align = "center">
-  <img  src = "https://github-readme-stats.vercel.app/api?username=ceansounet&show_icons=true&theme=radical&line_height=27">
-  <img src = "https://github-readme-stats.vercel.app/api/top-langs/?username=ceansounet&hide=html,css,java,shaderlab,kotlin,hlsl&theme=radical">
-</p>
 
 <p align = "center">
  <img  src="https://github-readme-streak-stats.herokuapp.com/?user=ceansounet&show_icons=true&locale=en&layout=compact&theme=radical&line_height=0" />
