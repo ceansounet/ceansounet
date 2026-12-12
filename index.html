@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>A gift for you</title>
+<meta name="claude:search" content="A pixel-art Christmas gift reveal in a snowy village street at night. Slice the ribbons off a present, follow it up the street as clue signs pop up on each side, then tap it on a stone pedestal to burst it open and reveal a video game. Music, fireworks and confetti.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0718">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<meta name="description" content="🎁">
+<meta property="og:title" content="🎁 A gift for you / Un cadeau pour toi">
+<meta property="og:description" content="Open it 🎄">
+<link rel="preload" href="../fonts/pixelify-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(../fonts/pixelify-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(../fonts/pixelify-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--gold:#ffd66b;--cream:#f6e7c8;--ink:#0b0718;--panel:#1d1538;--c:#ffd66b;--px:3px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;overscroll-behavior:none;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;color:#fff;font-family:"Pixelify Sans",monospace;-webkit-font-smoothing:none;font-smooth:never}
+#gl{position:fixed;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#trail{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;image-rendering:pixelated}
+.layer{position:fixed;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;pointer-events:none;text-align:center;padding:0 14px}
+.fade{transition:opacity .4s steps(4),transform .4s steps(4)}
+.gone{opacity:0!important;transform:translateY(-8px);pointer-events:none!important}
+body:not(.ready) .layer{opacity:0}
+/* RPG dialog panel: cream rim, dark outline, notched corners */
+.pill{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;background:var(--panel);color:var(--cream);
+  box-shadow:inset 0 0 0 var(--px) #f6e7c8,inset 0 0 0 calc(var(--px)*2) #7a5a9e,0 0 0 var(--px) #0b0718,0 var(--px) 0 var(--px) #0b0718;
+  clip-path:polygon(var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)),0 var(--px),var(--px) var(--px));
+  margin:var(--px)}
+#top{top:calc(var(--st) + 14px)}
+#title{font:700 clamp(16px,4.6vw,22px)/1.1 "Pixelify Sans",monospace;letter-spacing:.04em;color:var(--gold);text-shadow:2px 2px 0 #4a2a10}
+#soundHint{margin-top:8px;font:700 13px/1 "Pixelify Sans",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;animation:blink 1.2s steps(2) infinite}
+#soundHint svg{width:16px;height:16px}
+@keyframes blink{50%{opacity:.6}}
+#mute{position:fixed;top:calc(var(--st) + 12px);right:12px;z-index:6;width:42px;height:42px;border:none;background:var(--panel);color:var(--cream);display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:inset 0 0 0 3px #f6e7c8,inset 0 0 0 6px #7a5a9e}
+#mute svg{width:20px;height:20px}#mute .off{display:none}#mute.off .on{display:none}#mute.off .off{display:block}
+#hint{display:none!important}
+/* clue */
+#clue{bottom:calc(var(--sb) + 5vh);opacity:0}
+#clue.show{opacity:1}
+#clue .box{display:flex;flex-direction:column;align-items:center;padding:12px 18px 14px;max-width:min(92vw,620px)}
+#clue .num{font:700 13px/1 "Pixelify Sans",monospace;letter-spacing:.3em;color:var(--c);margin-bottom:8px;text-shadow:2px 2px 0 #000}
+#clue .name{font:700 clamp(26px,min(8.4vw,8vh),58px)/1.05 "Pixelify Sans",monospace;color:var(--gold);
+  text-shadow:0 3px 0 #b0662a,0 6px 0 #3b1d08,3px 3px 0 #3b1d08,-3px 3px 0 #3b1d08}
+#clue .name.long{font-size:clamp(20px,min(6vw,6vh),44px)}
+#clue .sub{font:400 clamp(14px,4vw,20px)/1.3 "Pixelify Sans",monospace;color:var(--cream);margin-top:12px;opacity:0;text-shadow:2px 2px 0 #000}
+#clue.show .box{animation:popin .35s steps(5) both}
+#clue.show .sub{animation:typeIn .5s .25s steps(5) both}
+@keyframes popin{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes typeIn{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* tap prompt */
+#tap{bottom:calc(var(--sb) + 6vh);opacity:0}
+#tap.show{opacity:1}
+#tap .pill{font:700 clamp(15px,4.4vw,20px)/1.2 "Pixelify Sans",monospace;color:var(--gold);padding:12px 20px;animation:bob 1s steps(2) infinite}
+#tap svg{width:22px;height:22px}
+#tap.nudge .pill{animation:shake .3s steps(3)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes shake{33%{transform:translateX(-6px)}66%{transform:translateX(6px)}}
+/* final */
+#final{inset:0;justify-content:space-between;padding:calc(var(--st) + 18px) 14px calc(var(--sb) + 18px);opacity:0;transition:opacity .6s steps(6)}
+#final.show{opacity:1}
+#final.show .top{animation:popin .45s steps(6) both}
+#final.show .bottom{animation:fadeUp .6s .5s steps(6) both;pointer-events:auto}
+#final .top{padding:0 44px}
+#final .kicker{font:700 12px/1 "Pixelify Sans",monospace;letter-spacing:.3em;color:var(--cream);text-transform:uppercase;margin-bottom:8px;text-shadow:2px 2px 0 #000}
+#final .merry{font:700 clamp(26px,7.4vw,56px)/1.08 "Pixelify Sans",monospace;color:var(--gold);text-shadow:0 3px 0 #b0662a,0 6px 0 #3b1d08,3px 3px 0 #3b1d08,-3px 3px 0 #3b1d08}
+#final .sub{display:none}
+#final .btns{display:flex;gap:10px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
+.btn{font:700 16px/1 "Pixelify Sans",monospace;letter-spacing:.04em;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;
+  color:var(--cream);background:var(--panel);box-shadow:inset 0 0 0 3px #f6e7c8,inset 0 0 0 6px #7a5a9e,0 4px 0 #0b0718}
+.btn.primary{color:#3b1d08;background:#ffd66b;box-shadow:inset 0 0 0 3px #fff4c9,inset 0 -6px 0 #d08a2e,0 4px 0 #3b1d08}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 0 0 3px #f6e7c8,inset 0 0 0 6px #7a5a9e}
+.link{background:none;border:none;color:var(--cream);opacity:.75;font:400 13px "Pixelify Sans",monospace;letter-spacing:.1em;text-decoration:underline;cursor:pointer;margin-top:6px;padding:6px}
+/* credits */
+#credits{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,3,15,.8);pointer-events:auto;padding:18px}
+#credits[hidden]{display:none}
+#credits .box{max-width:460px;width:100%;max-height:80vh;overflow:auto;background:var(--panel);padding:22px 20px 18px;box-shadow:inset 0 0 0 3px #f6e7c8,inset 0 0 0 6px #7a5a9e;
+  font:400 14px/1.45 "Pixelify Sans",monospace;color:var(--cream);text-align:left;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+#credits h2{font:700 20px "Pixelify Sans",monospace;color:var(--gold);margin:0 0 10px}
+#credits a{color:var(--gold)}
+#credits ul{padding-left:18px;margin:0 0 14px}
+#credits li{margin-bottom:6px}
+@media (max-height:520px) and (min-aspect-ratio:6/5){
+  #clue{bottom:calc(var(--sb) + 2vh)}#clue .sub{margin-top:6px}#clue .num{margin-bottom:4px}#clue .box{padding:8px 14px 10px}
+  #tap{bottom:calc(var(--sb) + 3vh)}
+  #top{top:calc(var(--st) + 8px);flex-direction:row;justify-content:center;gap:10px}#soundHint{margin-top:0}
+  #final{flex-direction:row;align-items:center;padding:14px 20px}
+  #final .top,#final .bottom{width:31%;padding:0}
+  #final .merry{font-size:clamp(20px,3.6vw,36px)}
+  #final .btns{flex-direction:column;align-items:stretch}
+}
+#loader{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--ink);transition:opacity .5s steps(5)}
+#loader.gone{transform:none}
+#loader .s{width:24px;height:24px;background:var(--gold);box-shadow:30px 0 0 #7a5a9e,60px 0 0 var(--cream);margin-left:-60px;animation:ld .9s steps(3) infinite}
+@keyframes ld{33%{box-shadow:30px 0 0 var(--gold),60px 0 0 #7a5a9e;background:var(--cream)}66%{box-shadow:30px 0 0 var(--cream),60px 0 0 var(--gold);background:#7a5a9e}}
+noscript{position:fixed;inset:0;display:grid;place-items:center;color:#fff;z-index:40}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="trail"></canvas>
+
+<div class="layer fade" id="top">
+  <div class="pill fade" id="title"></div>
+  <div class="pill fade" id="soundHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="txt"></span></div>
+</div>
+<button id="mute" aria-label="Sound on/off">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+</button>
+
+<div class="layer fade" id="hint">
+  <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span class="txt"></span></div>
+  <div id="dots"><i></i><i></i><i></i></div>
+</div>
+
+<div class="layer" id="clue"><div class="box pill"><div class="num"></div><div class="name"></div><div class="sub"></div></div></div>
+
+<div class="layer" id="tap"><div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1M3 12h3M18 12h3"/><circle cx="12" cy="13" r="3.5"/></svg><span class="txt"></span></div></div>
+
+<div class="layer" id="final">
+  <div class="top"><div class="kicker"></div><div class="merry"></div></div>
+  <div class="bottom">
+    <div class="sub"></div>
+    <div class="btns">
+      <a class="btn primary" id="steam" href="https://store.steampowered.com/app/1846700/Witchbrook/" target="_blank" rel="noopener"></a>
+      <button class="btn" id="replay"></button>
+    </div>
+    <button class="link" id="creditsBtn"></button>
+  </div>
+</div>
+
+<div id="credits" hidden>
+  <div class="box">
+    <h2>Credits</h2>
+    <ul>
+      <li>Sound effects: <a href="https://github.com/wyzowl/sfx-kit" target="_blank" rel="noopener">SFX Kit</a> by Wyzowl, CC0 1.0.</li>
+      <li>Instrument samples: FluidR3_GM soundfont by Frank Wen, rendered by <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener">midi-js-soundfonts</a> (Benjamin Gleitzman), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</li>
+      <li>Music: arrangements of “Shchedryk / Carol of the Bells” (M. Leontovych, 1914) and “Jingle Bells” (J. L. Pierpont, 1857), public domain melodies.</li>
+      <li>3D: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, MIT licence.</li>
+      <li>Font: Pixelify Sans (Stefie Justprince), SIL Open Font Licence.</li>
+      <li>Logos, if shown, belong to their owners (Valve for Steam, Chucklefish for Witchbrook).</li>
+      <li>Pixel-art street and clue icons: AI-generated images where provided; otherwise drawn procedurally for this page, like the 3D gift, signs and effects.</li>
+      <li>Witchbrook is a game by Chucklefish. This is an unofficial, fan-made gift page.</li>
+    </ul>
+    <button class="btn" id="closeCredits">Close</button>
+  </div>
+</div>
+
+<div id="loader"><div class="s"></div></div>
+<noscript>Please enable JavaScript 🎁</noscript>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
