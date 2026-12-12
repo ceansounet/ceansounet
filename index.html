@@ -48,7 +48,7 @@ body:not(.ready) .layer{opacity:0}
 #mute svg{width:22px;height:22px}#mute .off{display:none}#mute.off .on{display:none}#mute.off .off{display:block}
 
 /* swipe hint */
-#hint{bottom:calc(var(--sb) + 7vh)}
+#hint{display:none!important}
 #hint .pill{font:400 clamp(14px,3.9vw,18px)/1.25 "Cinzel",serif;color:#fff6e0;padding:11px 20px}
 #hint svg{width:20px;height:20px;flex:none;color:var(--gold)}
 #hint.pop .pill{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
@@ -65,6 +65,7 @@ body:not(.ready) .layer{opacity:0}
   background:linear-gradient(180deg,#fffaf0 0%,#f8dc8a 40%,#c08a2e 68%,#ffeab0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 16px rgba(255,200,110,.5)) drop-shadow(0 2px 0 rgba(60,25,0,.6))}
 #clue .sub{font:400 clamp(14px,4vw,21px)/1.3 "Cinzel",serif;color:#efe8ff;margin-top:10px;opacity:0;text-shadow:0 0 10px rgba(0,0,0,.8)}
+#clue .name.long{font-size:clamp(22px,min(6.4vw,6.4vh),50px)}
 #clue.show .name{animation:slam .6s cubic-bezier(.17,1.3,.4,1) both}
 #clue.show .num{animation:fadeIn .3s both}
 #clue.show .sub{animation:fadeUp .5s .22s ease-out both}
@@ -94,7 +95,7 @@ body:not(.ready) .layer{opacity:0}
 #final .merry{font:900 clamp(24px,6.8vw,52px)/1.12 "Cinzel Decorative",serif;
   background:linear-gradient(180deg,#fffaf0,#f8dc8a 45%,#c08a2e 70%,#ffeab0);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 18px rgba(255,190,90,.55))}
-#final .sub{font:400 clamp(13px,3.6vw,17px)/1.35 "Cinzel",serif;color:#efe8ff;max-width:560px;text-shadow:0 0 10px #000}
+#final .sub{display:none;font:400 clamp(13px,3.6vw,17px)/1.35 "Cinzel",serif;color:#efe8ff;max-width:560px;text-shadow:0 0 10px #000}
 #final .btns{display:flex;gap:12px;justify-content:center;margin:14px 0 8px;flex-wrap:wrap}
 .btn{font:700 15px/1 "Cinzel",serif;letter-spacing:.04em;padding:14px 22px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
   border:1px solid rgba(243,207,107,.6);color:var(--gold2);background:rgba(20,10,46,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
